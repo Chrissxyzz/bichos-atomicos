@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b5jjje2dmkw1u"]
+
+[ext_resource type="PackedScene" uid="uid://q2wpn23bta3m" path="res://cenas/fases/blocagem_fase_1.tscn" id="1_mmp54"]
+[ext_resource type="PackedScene" uid="uid://d20afmep5euxl" path="res://cenas/personagens/player.tscn" id="2_4tkgb"]
+[ext_resource type="Texture2D" uid="uid://duc77xmwndc0i" path="res://arte/felp/nuvem.png" id="2_iam04"]
+[ext_resource type="PackedScene" uid="uid://bdfv7e3jn1w5s" path="res://cenas/laboratorio/laboratorio-teste1.tscn" id="3_4tkgb"]
+[ext_resource type="PackedScene" uid="uid://dwnrqkarnh13i" path="res://cenas/personagens/teste/bicho_teste.tscn" id="4_f3kxv"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_f3kxv"]
+panorama = ExtResource("2_iam04")
+
+[sub_resource type="Sky" id="Sky_67ikf"]
+sky_material = SubResource("PanoramaSkyMaterial_f3kxv")
+
+[sub_resource type="Environment" id="Environment_g33dc"]
+background_mode = 2
+sky = SubResource("Sky_67ikf")
+fog_light_color = Color(0.5176471, 0.5529412, 0.60784316, 1)
+
+[sub_resource type="Compositor" id="Compositor_odksy"]
+
+[node name="fase 1" type="Node3D" unique_id=1525632359]
+
+[node name="blocagem_fase1" parent="." unique_id=570373690 instance=ExtResource("1_mmp54")]
+
+[node name="efeitos" type="Node3D" parent="." unique_id=1956225962]
+
+[node name="sol" type="DirectionalLight3D" parent="efeitos" unique_id=117365621]
+transform = Transform3D(1, 0, 0, 0, 0.6961635, 0.71788335, 0, -0.71788335, 0.6961635, 0, 16.965416, 30.699394)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="efeitos" unique_id=807705192]
+environment = SubResource("Environment_g33dc")
+compositor = SubResource("Compositor_odksy")
+
+[node name="personagens" type="Node3D" parent="." unique_id=744159164]
+
+[node name="player" parent="personagens" unique_id=346416487 instance=ExtResource("2_4tkgb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3551373, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="personagens" unique_id=517773183]
+
+[node name="bicho_teste" parent="personagens" unique_id=997028976 instance=ExtResource("4_f3kxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.53249, 1.5863323, 9.878932)
+
+[node name="laboratorio" parent="." unique_id=2115102924 instance=ExtResource("3_4tkgb")]

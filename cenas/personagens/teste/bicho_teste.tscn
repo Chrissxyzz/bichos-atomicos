@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dwnrqkarnh13i"]
+
+[ext_resource type="Script" uid="uid://dg0rsp5yetw72" path="res://cenas/personagens/teste/bicho_teste.gd" id="1_w1kur"]
+[ext_resource type="PackedScene" uid="uid://ccxgj5yy7pv5y" path="res://cenas/objeto/bala.tscn" id="2_rcxoo"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_w1kur"]
+radius = 2.4968667
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rcxoo"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_44sk3"]
+albedo_color = Color(0.12156863, 0.6509804, 0.9490196, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_44sk3"]
+radius = 0.6900756
+
+[node name="bicho_teste" type="Node3D" unique_id=1250314825]
+script = ExtResource("1_w1kur")
+"queméessebicho" = ["o ", "c ", "h "]
+projetil_cena = ExtResource("2_rcxoo")
+
+[node name="sistema de conversa" type="Node3D" parent="." unique_id=1416944652]
+
+[node name="MeshInstance3D" type="CSGSphere3D" parent="sistema de conversa" unique_id=445787380]
+radius = 0.6884411
+
+[node name="area_de_interação" type="Area3D" parent="sistema de conversa" unique_id=458610283]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="sistema de conversa/area_de_interação" unique_id=1192027510]
+shape = SubResource("SphereShape3D_w1kur")
+
+[node name="Area_saiu" type="Area3D" parent="sistema de conversa" unique_id=1977732672]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="sistema de conversa/Area_saiu" unique_id=18058593]
+shape = SubResource("BoxShape3D_rcxoo")
+
+[node name="sistema de batalha" type="Node3D" parent="." unique_id=714298364]
+transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, 0, 0, 0)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="sistema de batalha" unique_id=1508991146]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.35059142, 0.69292545)
+radius = 0.178
+height = 1.17
+material = SubResource("StandardMaterial3D_44sk3")
+
+[node name="Marker3D" type="Marker3D" parent="sistema de batalha" unique_id=1215964708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34727287, 1.3779457)
+
+[node name="Area_dano" type="Area3D" parent="sistema de batalha" unique_id=1989904021]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="sistema de batalha/Area_dano" unique_id=1966074377]
+shape = SubResource("SphereShape3D_44sk3")
+debug_color = Color(0.98805624, 0, 0.31137228, 0.41960785)
+
+[connection signal="body_entered" from="sistema de conversa/area_de_interação" to="." method="_on_area_de_interação_body_entered"]
+[connection signal="body_exited" from="sistema de conversa/area_de_interação" to="." method="_on_area_de_interação_body_exited"]
+[connection signal="body_exited" from="sistema de conversa/Area_saiu" to="." method="_on_area_saiu_body_exited"]
+[connection signal="area_entered" from="sistema de batalha/Area_dano" to="." method="_on_area_dano_area_entered"]

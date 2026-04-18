@@ -1,0 +1,184 @@
+[gd_scene format=3 uid="uid://bdfv7e3jn1w5s"]
+
+[ext_resource type="Script" uid="uid://c0wgrqci8ajfr" path="res://cenas/laboratorio/laboratorio_teste_1.gd" id="1_xeu0f"]
+[ext_resource type="Script" uid="uid://cx4mp007rb77s" path="res://cenas/laboratorio/trocardetela.gd" id="2_h0kdx"]
+[ext_resource type="PackedScene" uid="uid://dmuxg75hchuvl" path="res://cenas/laboratorio/but_bicho.tscn" id="2_v27ns"]
+[ext_resource type="Texture2D" uid="uid://cm4re7ikbeqg1" path="res://arte/felp/oxigenio.png" id="3_6c12x"]
+[ext_resource type="Texture2D" uid="uid://dkg0kc5n2dsrj" path="res://arte/felp/hidrogenio.png" id="4_emelq"]
+[ext_resource type="Texture2D" uid="uid://bnceah5vb0lg3" path="res://arte/felp/carbono.png" id="5_wtrmj"]
+[ext_resource type="Script" uid="uid://lvgwfuj8kn17" path="res://cenas/laboratorio/but_iventario.gd" id="7_emelq"]
+[ext_resource type="Texture2D" uid="uid://c4d0c8sr4784g" path="res://arte/felp/dc.png" id="7_wtrmj"]
+[ext_resource type="Texture2D" uid="uid://crh02nxfhkxbe" path="res://arte/felp/agua.png" id="8_058bp"]
+[ext_resource type="Texture2D" uid="uid://bwbfjmsf7vbew" path="res://arte/felp/letras.png" id="10_ip3u1"]
+
+[node name="laboratorio" type="Control" unique_id=2115102924]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xeu0f")
+
+[node name="teste" type="Control" parent="." unique_id=249284583]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="labolatorio" type="Control" parent="teste" unique_id=933866297]
+anchors_preset = 0
+offset_left = 1156.0
+offset_right = 2312.0
+offset_bottom = 649.0
+
+[node name="ColorRect" type="ColorRect" parent="teste/labolatorio" unique_id=820815036]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 1, 0.09411765)
+
+[node name="Label" type="Label" parent="teste/labolatorio" unique_id=1699976677]
+layout_mode = 0
+offset_left = 241.0
+offset_top = 38.0
+offset_right = 944.0
+offset_bottom = 175.0
+theme_override_font_sizes/font_size = 100
+text = "LABORATORIO"
+
+[node name="GridContainer" type="GridContainer" parent="teste/labolatorio" unique_id=1677915728]
+layout_mode = 0
+offset_left = 311.0
+offset_top = 332.0
+offset_right = 727.0
+offset_bottom = 468.0
+columns = 6
+
+[node name="but_bicho" parent="teste/labolatorio/GridContainer" unique_id=1210040862 instance=ExtResource("2_v27ns")]
+layout_mode = 2
+icon = ExtResource("3_6c12x")
+elemento = ["o", "c", "h"]
+
+[node name="but_bicho2" parent="teste/labolatorio/GridContainer" unique_id=1988368868 instance=ExtResource("2_v27ns")]
+layout_mode = 2
+icon = ExtResource("4_emelq")
+elemento = ["h", "c", "o"]
+
+[node name="but_bicho3" parent="teste/labolatorio/GridContainer" unique_id=277280738 instance=ExtResource("2_v27ns")]
+layout_mode = 2
+icon = ExtResource("5_wtrmj")
+elemento = ["c", "h", "o"]
+
+[node name="criaturas" type="Control" parent="teste" unique_id=30392520]
+anchors_preset = 0
+offset_right = 1163.0
+offset_bottom = 645.0
+
+[node name="ColorRect" type="ColorRect" parent="teste/criaturas" unique_id=1791762914]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 0.24313726)
+
+[node name="Label2" type="Label" parent="teste/criaturas" unique_id=633342773]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 449.0
+offset_right = 894.0
+offset_bottom = 586.0
+theme_override_font_sizes/font_size = 100
+text = "INVENTARIO"
+
+[node name="VBoxContainer" type="GridContainer" parent="teste/criaturas" unique_id=1411814147]
+layout_mode = 0
+offset_left = 518.0
+offset_top = 85.0
+offset_right = 976.0
+offset_bottom = 389.0
+columns = 3
+
+[node name="but_iventario" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=935537966]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+icon = ExtResource("3_6c12x")
+script = ExtResource("7_emelq")
+elemento = ["o", "a", "h", "dc", "c"]
+
+[node name="but_iventario2" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=1216213864]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+icon = ExtResource("5_wtrmj")
+script = ExtResource("7_emelq")
+elemento = ["c", "a", "o", "h", "dc", null]
+
+[node name="but_iventario3" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=1994240560]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+icon = ExtResource("4_emelq")
+script = ExtResource("7_emelq")
+elemento = ["h", "a", "o", "dc", "c"]
+
+[node name="but_iventario4" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=1441220754]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+icon = ExtResource("8_058bp")
+script = ExtResource("7_emelq")
+elemento = ["a", "o", "h", "dc", "c"]
+
+[node name="but_iventario5" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=1166148951]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+icon = ExtResource("7_wtrmj")
+script = ExtResource("7_emelq")
+elemento = ["dc", "a", "o", "h", "c"]
+
+[node name="elemento-atual_icon" type="Sprite2D" parent="teste/criaturas" unique_id=1582271352]
+position = Vector2(290, 313)
+texture = ExtResource("10_ip3u1")
+hframes = 5
+frame = 3
+
+[node name="Button_irlabolatorio" type="Button" parent="teste" unique_id=1311767890]
+layout_mode = 0
+offset_left = 1023.0
+offset_top = 557.0
+offset_right = 1111.0
+offset_bottom = 637.0
+theme_override_font_sizes/font_size = 50
+text = "=>"
+script = ExtResource("2_h0kdx")
+ir_para_labolatorio = true
+
+[node name="Button_irparainventario" type="Button" parent="teste" unique_id=1424477894]
+layout_mode = 0
+offset_left = 1189.0
+offset_top = 559.0
+offset_right = 1277.0
+offset_bottom = 639.0
+theme_override_font_sizes/font_size = 50
+text = "<="
+script = ExtResource("2_h0kdx")
+
+[node name="Button_sair" type="Button" parent="." unique_id=1018468881]
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 114.0
+text = "Sair"
+
+[connection signal="pressed" from="teste/labolatorio/GridContainer/but_bicho" to="teste/labolatorio/GridContainer/but_bicho" method="_on_pressed"]
+[connection signal="pressed" from="teste/labolatorio/GridContainer/but_bicho2" to="teste/labolatorio/GridContainer/but_bicho2" method="_on_pressed"]
+[connection signal="pressed" from="teste/labolatorio/GridContainer/but_bicho3" to="teste/labolatorio/GridContainer/but_bicho3" method="_on_pressed"]
+[connection signal="pressed" from="teste/criaturas/VBoxContainer/but_iventario" to="teste/criaturas/VBoxContainer/but_iventario" method="_on_pressed"]
+[connection signal="pressed" from="teste/criaturas/VBoxContainer/but_iventario2" to="teste/criaturas/VBoxContainer/but_iventario2" method="_on_pressed"]
+[connection signal="pressed" from="teste/criaturas/VBoxContainer/but_iventario3" to="teste/criaturas/VBoxContainer/but_iventario3" method="_on_pressed"]
+[connection signal="pressed" from="teste/criaturas/VBoxContainer/but_iventario4" to="teste/criaturas/VBoxContainer/but_iventario4" method="_on_pressed"]
+[connection signal="pressed" from="teste/criaturas/VBoxContainer/but_iventario5" to="teste/criaturas/VBoxContainer/but_iventario5" method="_on_pressed"]
+[connection signal="pressed" from="teste/Button_irlabolatorio" to="teste/Button_irlabolatorio" method="_on_pressed"]
+[connection signal="pressed" from="teste/Button_irparainventario" to="teste/Button_irparainventario" method="_on_pressed"]
+[connection signal="pressed" from="Button_sair" to="." method="_on_button_sair_pressed"]

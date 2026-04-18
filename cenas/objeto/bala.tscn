@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ccxgj5yy7pv5y"]
+
+[ext_resource type="Script" uid="uid://de6edjblwkymu" path="res://cenas/objeto/bala.gd" id="1_q582n"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yswca"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_q582n"]
+
+[node name="bala" type="Area3D" unique_id=161656897 groups=["ataque_inimigo", "ataque_player"]]
+script = ExtResource("1_q582n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1027986324]
+shape = SubResource("SphereShape3D_yswca")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2116683140]
+mesh = SubResource("SphereMesh_q582n")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

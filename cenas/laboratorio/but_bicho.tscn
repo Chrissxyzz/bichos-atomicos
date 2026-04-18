@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dmuxg75hchuvl"]
+
+[ext_resource type="Texture2D" uid="uid://cggkxwkmu5o2l" path="res://icon.svg" id="1_sviv4"]
+[ext_resource type="Script" uid="uid://dmm480rlf6r8m" path="res://cenas/laboratorio/button_elemento_teste.gd" id="2_nlr7g"]
+
+[node name="but_bicho" type="Button" unique_id=1210040862]
+icon = ExtResource("1_sviv4")
+script = ExtResource("2_nlr7g")
+elemento = ["h", "o"]

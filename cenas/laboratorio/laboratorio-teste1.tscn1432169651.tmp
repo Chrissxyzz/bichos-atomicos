@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://bdfv7e3jn1w5s"]
+
+[ext_resource type="Texture2D" uid="uid://cggkxwkmu5o2l" path="res://icon.svg" id="1_a3y0s"]
+[ext_resource type="Script" uid="uid://c0wgrqci8ajfr" path="res://cenas/laboratorio/laboratorio_teste_1.gd" id="1_xeu0f"]
+[ext_resource type="Script" uid="uid://cx4mp007rb77s" path="res://cenas/laboratorio/trocardetela.gd" id="2_h0kdx"]
+[ext_resource type="PackedScene" uid="uid://dmuxg75hchuvl" path="res://cenas/laboratorio/but_bicho.tscn" id="2_v27ns"]
+[ext_resource type="Texture2D" uid="uid://cm4re7ikbeqg1" path="res://arte/felp/oxigenio.png" id="3_6c12x"]
+[ext_resource type="Texture2D" uid="uid://dkg0kc5n2dsrj" path="res://arte/felp/hidrogenio.png" id="4_emelq"]
+[ext_resource type="Texture2D" uid="uid://bnceah5vb0lg3" path="res://arte/felp/carbono.png" id="5_wtrmj"]
+
+[node name="laboratorio" type="Control" unique_id=2115102924]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xeu0f")
+
+[node name="teste" type="Control" parent="." unique_id=249284583]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="labolatorio" type="Control" parent="teste" unique_id=933866297]
+anchors_preset = 0
+offset_left = 1156.0
+offset_right = 2312.0
+offset_bottom = 649.0
+
+[node name="ColorRect" type="ColorRect" parent="teste/labolatorio" unique_id=820815036]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 1, 0.09411765)
+
+[node name="GridContainer" type="GridContainer" parent="teste/labolatorio" unique_id=1677915728]
+layout_mode = 0
+offset_left = 141.0
+offset_top = 301.0
+offset_right = 979.0
+offset_bottom = 577.0
+columns = 6
+
+[node name="but_bicho" parent="teste/labolatorio/GridContainer" unique_id=1210040862 instance=ExtResource("2_v27ns")]
+layout_mode = 2
+icon = ExtResource("3_6c12x")
+elemento = ["oxigenio", "hidrogenio"]
+
+[node name="but_bicho2" parent="teste/labolatorio/GridContainer" unique_id=1988368868 instance=ExtResource("2_v27ns")]
+layout_mode = 2
+icon = ExtResource("4_emelq")
+elemento = ["hidrogenio", "oxigenio", "carbono"]
+
+[node name="but_bicho3" parent="teste/labolatorio/GridContainer" unique_id=277280738 instance=ExtResource("2_v27ns")]
+layout_mode = 2
+icon = ExtResource("5_wtrmj")
+elemento = ["CARBONO ", "HIDROGÊNIO ", "OXIGÊNIO "]
+
+[node name="but_bicho4" parent="teste/labolatorio/GridContainer" unique_id=627932367 instance=ExtResource("2_v27ns")]
+layout_mode = 2
+
+[node name="but_bicho5" parent="teste/labolatorio/GridContainer" unique_id=776364850 instance=ExtResource("2_v27ns")]
+layout_mode = 2
+
+[node name="but_bicho6" parent="teste/labolatorio/GridContainer" unique_id=2080764068 instance=ExtResource("2_v27ns")]
+layout_mode = 2
+
+[node name="Icon" type="Sprite2D" parent="teste/labolatorio" unique_id=1848243439]
+modulate = Color(1, 0, 1, 1)
+position = Vector2(224, 95)
+rotation = 0.00080620946
+texture = ExtResource("1_a3y0s")
+
+[node name="Icon2" type="Sprite2D" parent="teste/labolatorio" unique_id=768243964]
+modulate = Color(1, 0, 1, 1)
+position = Vector2(810, 104)
+texture = ExtResource("1_a3y0s")
+
+[node name="Icon3" type="Sprite2D" parent="teste/labolatorio" unique_id=236688089]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(532, 93)
+texture = ExtResource("1_a3y0s")
+
+[node name="criaturas" type="Control" parent="teste" unique_id=30392520]
+anchors_preset = 0
+offset_right = 1163.0
+offset_bottom = 645.0
+
+[node name="ColorRect" type="ColorRect" parent="teste/criaturas" unique_id=1791762914]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 0.24313726)
+
+[node name="VBoxContainer" type="GridContainer" parent="teste/criaturas" unique_id=1411814147]
+layout_mode = 0
+offset_left = 518.0
+offset_top = 85.0
+offset_right = 1130.0
+offset_bottom = 543.0
+columns = 4
+
+[node name="Button" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=935537966]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "bicho1"
+
+[node name="Button2" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=231951429]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "bicho1"
+
+[node name="Button3" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=263326985]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "bicho1"
+
+[node name="Button4" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=101677984]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "bicho1"
+
+[node name="Button5" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=1572747240]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "bicho1"
+
+[node name="Button6" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=1765383289]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "bicho1"
+
+[node name="Button7" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=802266036]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "bicho1"
+
+[node name="Button8" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=771812565]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "bicho1"
+
+[node name="Button9" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=701995775]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "bicho1"
+
+[node name="Button10" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=554447431]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "bicho1"
+
+[node name="Button11" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=1925851854]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "bicho1"
+
+[node name="Button12" type="Button" parent="teste/criaturas/VBoxContainer" unique_id=263767417]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+text = "bicho1"
+
+[node name="Icon" type="Sprite2D" parent="teste/criaturas" unique_id=1582271352]
+position = Vector2(290, 313)
+texture = ExtResource("1_a3y0s")
+
+[node name="Button_irlabolatorio" type="Button" parent="teste" unique_id=1311767890]
+layout_mode = 0
+offset_left = 1023.0
+offset_top = 557.0
+offset_right = 1111.0
+offset_bottom = 637.0
+theme_override_font_sizes/font_size = 50
+text = "=>"
+script = ExtResource("2_h0kdx")
+ir_para_labolatorio = true
+
+[node name="Button_irparainventario" type="Button" parent="teste" unique_id=1424477894]
+layout_mode = 0
+offset_left = 1189.0
+offset_top = 559.0
+offset_right = 1277.0
+offset_bottom = 639.0
+theme_override_font_sizes/font_size = 50
+text = "<="
+script = ExtResource("2_h0kdx")
+
+[node name="Button_sair" type="Button" parent="." unique_id=1018468881]
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 114.0
+text = "Sair"
+
+[connection signal="pressed" from="teste/labolatorio/GridContainer/but_bicho" to="teste/labolatorio/GridContainer/but_bicho" method="_on_pressed"]
+[connection signal="pressed" from="teste/labolatorio/GridContainer/but_bicho2" to="teste/labolatorio/GridContainer/but_bicho2" method="_on_pressed"]
+[connection signal="pressed" from="teste/labolatorio/GridContainer/but_bicho3" to="teste/labolatorio/GridContainer/but_bicho3" method="_on_pressed"]
+[connection signal="pressed" from="teste/labolatorio/GridContainer/but_bicho4" to="teste/labolatorio/GridContainer/but_bicho4" method="_on_pressed"]
+[connection signal="pressed" from="teste/labolatorio/GridContainer/but_bicho5" to="teste/labolatorio/GridContainer/but_bicho5" method="_on_pressed"]
+[connection signal="pressed" from="teste/labolatorio/GridContainer/but_bicho6" to="teste/labolatorio/GridContainer/but_bicho6" method="_on_pressed"]
+[connection signal="pressed" from="teste/Button_irlabolatorio" to="teste/Button_irlabolatorio" method="_on_pressed"]
+[connection signal="pressed" from="teste/Button_irparainventario" to="teste/Button_irparainventario" method="_on_pressed"]
+[connection signal="pressed" from="Button_sair" to="." method="_on_button_sair_pressed"]

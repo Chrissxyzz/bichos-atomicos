@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://r2oom2wt44kn"]
+
+[ext_resource type="Texture2D" uid="uid://cggkxwkmu5o2l" path="res://icon.svg" id="1_pxfku"]
+[ext_resource type="Script" uid="uid://d3o3kr5w6g5nx" path="res://cenas/personagens/teste/conversa_teste.gd" id="1_x3qvn"]
+
+[node name="conversa_teste" type="Control" unique_id=1984756597]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x3qvn")
+escolha_certa = ["oi"]
+escolhas = ["oi", "hi"]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=549972175]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 0.2)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=583764057]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+grow_vertical = 0
+color = Color(0, 0, 0, 0.2)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1434502636]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 157.0
+offset_top = -130.0
+offset_right = 846.0
+offset_bottom = -18.0
+grow_vertical = 0
+color = Color(0, 0, 0, 0.2)
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1858632697]
+position = Vector2(76, 573)
+texture = ExtResource("1_pxfku")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1031643440]
+layout_mode = 0
+offset_left = 860.0
+offset_top = 506.0
+offset_right = 1147.0
+offset_bottom = 650.0
+
+[node name="escolha_but1" type="Button" parent="VBoxContainer" unique_id=504663387]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+text = "texto 1"
+
+[node name="escolha_but2" type="Button" parent="VBoxContainer" unique_id=307542296]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+text = "texto 2"
+
+[node name="escolha_but3" type="Button" parent="VBoxContainer" unique_id=236666197]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+text = "texto 3"
+
+[node name="escolha_but4" type="Button" parent="VBoxContainer" unique_id=1559733605]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+text = "texto 4"
+
+[node name="Button" type="Button" parent="." unique_id=1663252228]
+layout_mode = 0
+offset_right = 182.0
+offset_bottom = 136.0
+text = "sair"
+
+[node name="texto" type="RichTextLabel" parent="." unique_id=991990589]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 550.0
+offset_right = 835.0
+offset_bottom = 621.0
+text = "aaaaaaaaaaaaaaaaaaaaa"
+
+[node name="name" type="Label" parent="." unique_id=389516103]
+layout_mode = 0
+offset_left = 759.0
+offset_top = 518.0
+offset_right = 843.0
+offset_bottom = 541.0
+text = "hidrogenio"
+
+[connection signal="pressed" from="VBoxContainer/escolha_but1" to="." method="_on_escolha_but_1_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

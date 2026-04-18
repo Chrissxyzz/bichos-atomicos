@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://d20afmep5euxl"]
+
+[ext_resource type="Script" uid="uid://c8ivog5hhqmmm" path="res://script/personagens/player_movimentacao.gd" id="1_hkwi3"]
+[ext_resource type="Script" uid="uid://c7fmjeru3e8mu" path="res://script/personagens/sistema_de_vida_do_player.gd" id="2_y1wen"]
+[ext_resource type="Script" uid="uid://b7oinqhrpv6w" path="res://script/personagens/sistema_de_ataque.gd" id="3_td1pt"]
+[ext_resource type="PackedScene" uid="uid://ccxgj5yy7pv5y" path="res://cenas/objeto/bala.tscn" id="4_082ra"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y1wen"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_082ra"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x5bpm"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hkwi3"]
+radius = 0.5449219
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_082ra"]
+radius = 8.432219
+
+[node name="player" type="CharacterBody3D" unique_id=346416487 groups=["player"]]
+script = ExtResource("1_hkwi3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1208891609]
+shape = SubResource("CapsuleShape3D_y1wen")
+
+[node name="body" type="CSGBox3D" parent="." unique_id=1130147015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.013015747, 0)
+size = Vector3(0.9, 1.822, 0.9)
+material = SubResource("StandardMaterial3D_082ra")
+
+[node name="Marker3D" type="Marker3D" parent="body" unique_id=947995299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013015747, -1.0846303)
+
+[node name="MeshInstance3D" type="CSGCylinder3D" parent="body" unique_id=496407493]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.013015755, -0.3159269)
+radius = 0.101
+height = 1.1738789
+material = SubResource("StandardMaterial3D_x5bpm")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1945070157]
+transform = Transform3D(1, 0, 0, 0, 0.6622801, 0.74925625, 0, -0.74925625, 0.6622801, 0, 9.209595, 9.131645)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=298234481]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=192393638]
+shape = SubResource("CapsuleShape3D_hkwi3")
+debug_color = Color(0.97900885, 0, 0.39538524, 0.41960785)
+
+[node name="sistema de vida" type="Node3D" parent="." unique_id=741645789]
+script = ExtResource("2_y1wen")
+
+[node name="ProgressBar" type="ProgressBar" parent="sistema de vida" unique_id=1122637758]
+offset_left = 23.0
+offset_top = 18.0
+offset_right = 140.0
+offset_bottom = 45.0
+max_value = 10.0
+value = 10.0
+
+[node name="sistema de ataque" type="Node3D" parent="." unique_id=1654711719]
+script = ExtResource("3_td1pt")
+bala = ExtResource("4_082ra")
+
+[node name="Area_visao_batalha" type="Area3D" parent="." unique_id=690418814]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area_visao_batalha" unique_id=1277997388]
+shape = SubResource("SphereShape3D_082ra")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="Area_visao_batalha" to="." method="_on_area_visao_batalha_body_entered"]
